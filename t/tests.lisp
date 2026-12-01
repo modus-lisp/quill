@@ -210,4 +210,6 @@
         (get-output-stream-string b) (get-output-stream-string a)))
 
   (format t "~&quill: ~d passed, ~d failed~%" *pass* *fail*)
-  (zerop *fail*))
+  ;; An error, not NIL: test-op ignores what PERFORM returns, so a NIL here passed the suite.
+  (when (plusp *fail*) (error "quill: ~d failures" *fail*))
+  t)

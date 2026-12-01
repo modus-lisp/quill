@@ -23,4 +23,5 @@ and timed reads); the terminal's size is asked OF the terminal, so no ioctl is n
 (asdf:defsystem "quill/test"
   :depends-on ("quill")
   :components ((:module "t" :components ((:file "tests"))))
+  ;; RUN-TESTS signals an error on a failure: test-op ignores what PERFORM returns.
   :perform (asdf:test-op (o c) (uiop:symbol-call :quill.test :run-tests)))

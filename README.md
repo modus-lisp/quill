@@ -41,6 +41,11 @@ so no ioctl is needed. SBCL is implemented; other Lisps need those few functions
 ## Tests
 
 ```sh
-sbcl --eval '(asdf:test-system :quill)'   # pure layers + whole sessions from byte strings
-python3 t/pty-test.py                      # under a real pseudo-terminal
+bin/test               # pure layers + whole sessions from byte strings; no terminal needed
+python3 t/pty-test.py  # under a real pseudo-terminal, by hand
 ```
+
+`bin/test` runs `(asdf:test-system "quill")` and exits 0 only if every check passed. It
+is a Lisp file that runs on `$LISP` (default `sbcl`): `LISP=modus bin/test`.
+`t/pty-test.py` needs a pseudo-terminal and Python, so it is not part of `bin/test` or
+CI; it starts `$LISP` too.

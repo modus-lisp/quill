@@ -35,7 +35,8 @@ driver.close()
 
 pid, fd = pty.fork()
 if pid == 0:
-    os.execvp("sbcl", ["sbcl", "--noinform", "--no-userinit", "--non-interactive",
+    lisp = os.environ.get("LISP", "sbcl")   # $LISP picks the Lisp, as bin/test does
+    os.execvp(lisp, [lisp, "--noinform", "--no-userinit", "--non-interactive",
                        "--load", driver.name])
 
 out = bytearray()        # everything quill wrote since the last RESULT
